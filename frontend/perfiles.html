@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LoveCode – Perfiles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      color: #111;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #111;
+      margin-right: 1rem;
+    }
+
+    .nav-logo-icon {
+      width: 30px; height: 30px;
+      background: #2563eb;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover { color: #111; }
+    .nav-link.active { color: #2563eb; font-weight: 500; }
+
+    .nav-spacer { flex: 1; }
+
+    .nav-avatar {
+      width: 32px; height: 32px;
+      background: #2563eb;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      max-width: 1100px;
+      margin: 2rem auto;
+      gap: 1.5rem;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      padding: 0.55rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      color: #111;
+    }
+
+    .search-input:focus { border-color: #2563eb; }
+    .search-input::placeholder { color: #bbb; }
+
+    .filter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: #555;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .filter-item:hover { background: #f5f7fa; }
+    .filter-item.active { background: #eff6ff; color: #2563eb; font-weight: 500; }
+
+    .filter-count {
+      font-size: 0.72rem;
+      color: #aaa;
+    }
+
+    .filter-item.active .filter-count { color: #93c5fd; }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tp-check { display: none; }
+
+    .tp-label {
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tp-check:checked + .tp-label {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    /* ── MAIN ── */
+    main { flex: 1; }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .main-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .main-header span { font-size: 0.82rem; color: #888; }
+
+    .sort-select {
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      padding: 0.4rem 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: #555;
+      background: #fff;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ── CARDS GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .profile-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .profile-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border-color: #cbd5e1;
+    }
+
+    .profile-card.matched { border-color: #2563eb; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .card-name { font-size: 0.92rem; font-weight: 600; }
+    .card-handle { font-size: 0.74rem; color: #888; }
+
+    .card-rol {
+      display: inline-block;
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      color: #555;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-bio {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: #f1f5f9;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      color: #555;
+    }
+
+    .tag.match {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-skip {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      padding: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: #888;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-skip:hover { background: #f5f7fa; }
+
+    .btn-like {
+      flex: 2;
+      background: #2563eb;
+      border: none;
+      border-radius: 7px;
+      padding: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-like:hover { background: #1d4ed8; }
+
+    .match-badge {
+      font-size: 0.7rem;
+      background: #eff6ff;
+      color: #2563eb;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 500;
+    }
+
+    .pct {
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-left: auto;
+    }
+
+    .pct.high { background: #f0fdf4; color: #16a34a; }
+    .pct.mid  { background: #fefce8; color: #ca8a04; }
+    .pct.low  { background: #f1f5f9; color: #888; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">♥</div>
+      LoveCode
+    </a>
+    <a href="perfiles.html" class="nav-link active">Explorar</a>
+    <a href="#" class="nav-link">Matches</a>
+    <a href="#" class="nav-link">Mi perfil</a>
+    <div class="nav-spacer"></div>
+    <div class="nav-avatar">AG</div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Buscar</div>
+        <input class="search-input" type="text" placeholder="Nombre o usuario…"/>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Rol</div>
+        <ul class="filter-list">
+          <li class="filter-item active">Todos <span class="filter-count">48</span></li>
+          <li class="filter-item">Frontend <span class="filter-count">14</span></li>
+          <li class="filter-item">Backend <span class="filter-count">18</span></li>
+          <li class="filter-item">Full Stack <span class="filter-count">9</span></li>
+          <li class="filter-item">DevOps <span class="filter-count">4</span></li>
+          <li class="filter-item">Data / IA <span class="filter-count">3</span></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Tecnologías</div>
+        <div class="tech-pills">
+          <input class="tp-check" type="checkbox" id="p1" checked><label class="tp-label" for="p1">Python</label>
+          <input class="tp-check" type="checkbox" id="p2"><label class="tp-label" for="p2">React</label>
+          <input class="tp-check" type="checkbox" id="p3"><label class="tp-label" for="p3">MySQL</label>
+          <input class="tp-check" type="checkbox" id="p4"><label class="tp-label" for="p4">PHP</label>
+          <input class="tp-check" type="checkbox" id="p5"><label class="tp-label" for="p5">JS</label>
+          <input class="tp-check" type="checkbox" id="p6"><label class="tp-label" for="p6">Docker</label>
+          <input class="tp-check" type="checkbox" id="p7"><label class="tp-label" for="p7">Git</label>
+          <input class="tp-check" type="checkbox" id="p8"><label class="tp-label" for="p8">Java</label>
+          <input class="tp-check" type="checkbox" id="p9"><label class="tp-label" for="p9">HTML/CSS</label>
+          <input class="tp-check" type="checkbox" id="p10"><label class="tp-label" for="p10">Node.js</label>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+<main>
+  <div class="main-header">
+    <div class="header-info">
+      <h2>Explorar perfiles</h2>
+      <p class="status-count">48 desarrolladores disponibles</p>
+    </div>
+    
+    <div class="header-actions">
+      <select class="sort-select" aria-label="Ordenar perfiles por:">
+        <option value="compatibilidad">Mayor compatibilidad</option>
+        <option value="recientes">Más recientes</option>
+      </select>
+    </div>
+  </div>
+</main>
+
+      <div class="grid">
+
+        <!-- Card 1 — matched -->
+        <div class="profile-card matched">
+          <div class="card-top">
+            <div class="avatar" style="background:#dbeafe;">🦊</div>
+            <div>
+              <div class="card-name">Carlos Ruiz</div>
+              <div class="card-handle">@carlos_dev</div>
+            </div>
+            <span class="match-badge">♥ Match</span>
+          </div>
+          <span class="card-rol">Full Stack</span>
+          <p class="card-bio">Apasionado del open source. APIs robustas y UIs que no duelen a la vista.</p>
+          <div class="card-tags">
+            <span class="tag match">Python</span>
+            <span class="tag match">MySQL</span>
+            <span class="tag">React</span>
+            <span class="tag match">Git</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Like dado</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="profile-card">
+          <div class="card-top">
+            <div class="avatar" style="background:#e0e7ff;">🐳</div>
+            <div>
+              <div class="card-name">María Sánchez</div>
+              <div class="card-handle">@maria_codes</div>
+            </div>
+            <span class="pct high">92%</span>
+          </div>
+          <span class="card-rol">Frontend</span>
+          <p class="card-bio">Adicta al CSS y a los sistemas de diseño. Creo experiencias pixel-perfect.</p>
+          <div class="card-tags">
+            <span class="tag match">HTML/CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Dar like</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="profile-card">
+          <div class="card-top">
+            <div class="avatar" style="background:#dcfce7;">🐍</div>
+            <div>
+              <div class="card-name">Diego Fernández</div>
+              <div class="card-handle">@diegof_py</div>
+            </div>
+            <span class="pct high">87%</span>
+          </div>
+          <span class="card-rol">Backend</span>
+          <p class="card-bio">Python lover. Microservicios, Docker y café son mi triángulo perfecto.</p>
+          <div class="card-tags">
+            <span class="tag match">Python</span>
+            <span class="tag">Docker</span>
+            <span class="tag match">MySQL</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Dar like</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="profile-card">
+          <div class="card-top">
+            <div class="avatar" style="background:#fef9c3;">☕</div>
+            <div>
+              <div class="card-name">Laura Torres</div>
+              <div class="card-handle">@laurajava</div>
+            </div>
+            <span class="pct mid">71%</span>
+          </div>
+          <span class="card-rol">Backend</span>
+          <p class="card-bio">Java desde los 15. Spring Boot y arquitectura limpia.</p>
+          <div class="card-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring</span>
+            <span class="tag match">MySQL</span>
+            <span class="tag match">Git</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Dar like</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="profile-card">
+          <div class="card-top">
+            <div class="avatar" style="background:#f3e8ff;">🦋</div>
+            <div>
+              <div class="card-name">Javier Morales</div>
+              <div class="card-handle">@javi_web</div>
+            </div>
+            <span class="pct mid">65%</span>
+          </div>
+          <span class="card-rol">Full Stack</span>
+          <p class="card-bio">Laravel por el día, Vue por la noche. Webs desde cero con mucho café.</p>
+          <div class="card-tags">
+            <span class="tag match">PHP</span>
+            <span class="tag match">MySQL</span>
+            <span class="tag match">HTML/CSS</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Dar like</button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="profile-card">
+          <div class="card-top">
+            <div class="avatar" style="background:#cffafe;">🐋</div>
+            <div>
+              <div class="card-name">Sofía Palacios</div>
+              <div class="card-handle">@sofia_ops</div>
+            </div>
+            <span class="pct low">43%</span>
+          </div>
+          <span class="card-rol">DevOps</span>
+          <p class="card-bio">Automatizo todo lo que se pueda. Kubernetes, pipelines y sueño tranquilo.</p>
+          <div class="card-tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Linux</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-skip">✕ Pasar</button>
+            <button class="btn-like">♥ Dar like</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

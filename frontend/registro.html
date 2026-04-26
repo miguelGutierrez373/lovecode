@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LoveCode – Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      background: #2563eb;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .logo h1 { font-size: 1.3rem; font-weight: 600; color: #111; }
+    .logo p  { font-size: 0.85rem; color: #888; margin-top: 4px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #111;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    input:focus, select:focus { border-color: #2563eb; }
+    input::placeholder { color: #bbb; }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-check { display: none; }
+
+    .tech-label {
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 0.78rem;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tech-check:checked + .tech-label {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 1.25rem 0;
+    }
+
+    .btn {
+      width: 100%;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #1d4ed8; }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.83rem;
+      color: #888;
+    }
+
+    .footer-link a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="logo">
+      <div class="logo-icon">♥</div>
+      <h1>LoveCode</h1>
+      <p>Crea tu cuenta y encuentra tu match</p>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Ana"/>
+      </div>
+      <div class="form-group">
+        <label>Apellidos</label>
+        <input type="text" placeholder="García"/>
+      </div>
+    </div>
+
+<div class="row">
+  <div class="form-group">
+    <label for="usuario">Usuario</label>
+    <input type="text" id="usuario" name="usuario" placeholder="@ana_dev" />
+  </div>
+
+  <div class="form-group">
+    <label for="rol">Rol</label>
+    <select id="rol" name="rol">
+      <option value="" selected disabled>Seleccionar…</option>
+      <option value="frontend">Frontend</option>
+      <option value="backend">Backend</option>
+      <option value="fullstack">Full Stack</option>
+      <option value="devops">DevOps</option>
+      <option value="estudiante">Estudiante</option>
+    </select>
+  </div>
+</div>
+
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="ana@email.com"/>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••"/>
+      </div>
+      <div class="form-group">
+        <label>Repetir contraseña</label>
+        <input type="password" placeholder="••••••••"/>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section-title">Tecnologías que dominas</div>
+    <div class="tech-grid">
+      <input class="tech-check" type="checkbox" id="t1"><label class="tech-label" for="t1">HTML/CSS</label>
+      <input class="tech-check" type="checkbox" id="t2"><label class="tech-label" for="t2">JavaScript</label>
+      <input class="tech-check" type="checkbox" id="t3"><label class="tech-label" for="t3">Python</label>
+      <input class="tech-check" type="checkbox" id="t4"><label class="tech-label" for="t4">MySQL</label>
+      <input class="tech-check" type="checkbox" id="t5"><label class="tech-label" for="t5">PHP</label>
+      <input class="tech-check" type="checkbox" id="t6"><label class="tech-label" for="t6">React</label>
+      <input class="tech-check" type="checkbox" id="t7"><label class="tech-label" for="t7">Node.js</label>
+      <input class="tech-check" type="checkbox" id="t8"><label class="tech-label" for="t8">Docker</label>
+      <input class="tech-check" type="checkbox" id="t9"><label class="tech-label" for="t9">Git</label>
+      <input class="tech-check" type="checkbox" id="t10"><label class="tech-label" for="t10">Java</label>
+      <input class="tech-check" type="checkbox" id="t11"><label class="tech-label" for="t11">Linux</label>
+      <input class="tech-check" type="checkbox" id="t12"><label class="tech-label" for="t12">MongoDB</label>
+    </div>
+
+    <button class="btn">Crear cuenta</button>
+
+    <div class="footer-link">
+      ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+    </div>
+
+  </div>
+</body>
+</html>
