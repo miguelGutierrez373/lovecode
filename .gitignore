@@ -1,0 +1,9 @@
+Backend/dockerMysql/
+Backend/proyecto_backend/backend/target/
+Backend/proyecto_backend/backend/bin/
+Backend/proyecto_backend/backend/lib/
+Backend/proyecto_backend/backend/.vscode/
+*.class
+*.log
+Thumbs.db
+.DS_Store

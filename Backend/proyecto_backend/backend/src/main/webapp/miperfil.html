@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LoveCode – Mi perfil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f5f7fa; color: #111; }
+
+    nav {
+      background: #fff; border-bottom: 1px solid #e5e7eb;
+      height: 56px; display: flex; align-items: center;
+      padding: 0 2rem; gap: 1.5rem;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 600; font-size: 1rem; color: #111; margin-right: 1rem;
+    }
+    .nav-logo-icon {
+      width: 30px; height: 30px; background: #2563eb; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #fff;
+    }
+    .nav-link { font-size: 0.85rem; color: #888; text-decoration: none; transition: color 0.15s; }
+    .nav-link:hover { color: #111; }
+    .nav-link.active { color: #2563eb; font-weight: 500; }
+    .nav-spacer { flex: 1; }
+
+    .layout { max-width: 600px; margin: 2.5rem auto; padding: 0 1.5rem; }
+
+    .card {
+      background: #fff; border-radius: 12px;
+      border: 1px solid #e5e7eb; padding: 2rem;
+    }
+
+    .perfil-top {
+      display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.75rem;
+    }
+
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;
+    }
+
+    .perfil-nombre { font-size: 1.2rem; font-weight: 600; }
+    .perfil-email  { font-size: 0.83rem; color: #888; margin-top: 3px; }
+
+    .rol-badge {
+      display: inline-block; background: #f1f5f9; border-radius: 5px;
+      padding: 3px 10px; font-size: 0.75rem; color: #555; margin-top: 6px;
+    }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+
+    .info-item label {
+      display: block; font-size: 0.75rem; font-weight: 500;
+      color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
+    }
+
+    .info-item span { font-size: 0.9rem; color: #111; }
+
+    .section-title {
+      font-size: 0.75rem; font-weight: 600; color: #888;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;
+    }
+
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      background: #eff6ff; color: #2563eb; border-radius: 999px;
+      padding: 3px 12px; font-size: 0.75rem; font-weight: 500;
+    }
+
+    .loading { text-align: center; color: #888; padding: 3rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">♥</div>
+      LoveCode
+    </a>
+    <a href="perfiles.html" class="nav-link">Explorar</a>
+    <a href="matches.html"  class="nav-link">Matches</a>
+    <a href="miperfil.html" class="nav-link active">Mi perfil</a>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <div class="layout">
+    <div class="card" id="card">
+      <div class="loading">Cargando perfil…</div>
+    </div>
+  </div>
+
+  <script>
+    const API       = 'http://localhost:8081';
+    const emojis    = ['🦊','🐳','🐍','☕','🦋','🐋','🦁','🐼','🦄','🐧'];
+    const colors    = ['#dbeafe','#e0e7ff','#dcfce7','#fef9c3','#f3e8ff','#cffafe'];
+    const idUsuario = localStorage.getItem('idUsuario') || 1;
+
+    async function cargarPerfil() {
+      try {
+        const res  = await fetch(`${API}/api/usuario?idUsuario=${idUsuario}`);
+        const u    = await res.json();
+        const idx  = u.id % emojis.length;
+        const techs = u.tecnologias ? u.tecnologias.split(',').filter(Boolean) : [];
+
+        document.getElementById('card').innerHTML = `
+          <div class="perfil-top">
+            <div class="avatar" style="background:${colors[idx % colors.length]}">${emojis[idx]}</div>
+            <div>
+              <div class="perfil-nombre">${u.nombre} ${u.apellido1} ${u.apellido2}</div>
+              <div class="perfil-email">${u.email}</div>
+              <span class="rol-badge">${u.estado || 'Desarrollador'}</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Ciudad</label>
+              <span>${u.ciudad || '—'}</span>
+            </div>
+            <div class="info-item">
+              <label>Miembro desde</label>
+              <span>${u.fechRegistro || '—'}</span>
+            </div>
+          </div>
+
+          <div class="section-title">Tecnologías</div>
+          <div class="tech-pills">
+            ${techs.length
+              ? techs.map(t => `<span class="tag">${t}</span>`).join('')
+              : '<span style="color:#aaa;font-size:0.85rem">Sin tecnologías</span>'}
+          </div>
+        `;
+      } catch (e) {
+        document.getElementById('card').innerHTML =
+          '<div class="loading">No se pudo cargar el perfil.</div>';
+      }
+    }
+
+    cargarPerfil();
+  </script>
+</body>
+</html>

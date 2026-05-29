@@ -3,8 +3,8 @@ import java.util.*;
 public class Main {
 
 
-    private static final String URL  = "jdbc:mysql://192.168.1.39:3306/lovecode";
-    private static final String USER = "root_proyecto";
+    private static final String URL  = "jdbc:mysql://127.0.0.1:3308/lovecode";
+    private static final String USER = "root";
     private static final String PASS = "1234";
     private static final Scanner scanner = new Scanner(System.in);
     private static DatabaseManager db;
