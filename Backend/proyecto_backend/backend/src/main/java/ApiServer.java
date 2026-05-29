@@ -87,6 +87,18 @@ public class ApiServer {
     return map;
 }
 
+    static String hashPassword(String password) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            return password; // fallback si falla
+        }
+    }
+
     /** Envía una respuesta JSON con el código HTTP indicado */
     static void sendJson(HttpExchange ex, int code, String json) throws IOException {
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
@@ -115,7 +127,7 @@ public class ApiServer {
 
             Map<String, String> body = parseJson(readBody(ex));
             String email = body.getOrDefault("email", "").replace("'", "''");
-            String pass  = body.getOrDefault("password", "").replace("'", "''");
+            String pass = hashPassword(body.getOrDefault("password", "").replace("'", "''"));
 
             if (email.isEmpty() || pass.isEmpty()) {
                 sendJson(ex, 400, "{\"ok\":false,\"mensaje\":\"Faltan campos\"}");
@@ -148,7 +160,8 @@ public class ApiServer {
         String ap1    = b.getOrDefault("apellido1",  "").replace("'", "''");
         String ap2    = b.getOrDefault("apellido2",  "").replace("'", "''");
         String email  = b.getOrDefault("email",      "").replace("'", "''");
-        String pass   = b.getOrDefault("password",   "").replace("'", "''");
+        String pass = hashPassword(b.getOrDefault("password", "").replace("'", "''"));
+        System.out.println("Hash generado: " + pass + " longitud: " + pass.length());
         String ciudad = b.getOrDefault("ciudad",     "").replace("'", "''");
         String estado = b.getOrDefault("estado",     "").replace("'", "''");
         String tecnos = b.getOrDefault("tecnologias",""); // "Python,React,Git"
