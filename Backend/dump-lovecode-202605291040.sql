@@ -32,7 +32,7 @@ CREATE TABLE `likes` (
   KEY `fk_like_receptor` (`idReceptorLike`),
   CONSTRAINT `fk_like_emisor` FOREIGN KEY (`idEmisorLike`) REFERENCES `usuario` (`idUsuario`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_like_receptor` FOREIGN KEY (`idReceptorLike`) REFERENCES `usuario` (`idUsuario`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `likes` (
 
 LOCK TABLES `likes` WRITE;
 /*!40000 ALTER TABLE `likes` DISABLE KEYS */;
-INSERT INTO `likes` VALUES (1,9,1,'2026-05-27 18:06:45'),(2,10,9,'2026-05-27 18:12:00'),(3,9,10,'2026-05-27 18:12:22');
+INSERT INTO `likes` VALUES (1,9,1,'2026-05-27 18:06:45'),(2,10,9,'2026-05-27 18:12:00'),(3,9,10,'2026-05-27 18:12:22'),(5,1,10,'2026-05-28 09:45:34'),(6,9,11,'2026-05-28 11:08:44'),(7,11,9,'2026-05-28 11:10:08');
 /*!40000 ALTER TABLE `likes` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
@@ -92,7 +92,7 @@ CREATE TABLE `matches` (
   KEY `fk_match_receptor` (`idReceptorMatch`),
   CONSTRAINT `fk_match_emisor` FOREIGN KEY (`idEmisorMatch`) REFERENCES `usuario` (`idUsuario`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_match_receptor` FOREIGN KEY (`idReceptorMatch`) REFERENCES `usuario` (`idUsuario`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -101,7 +101,7 @@ CREATE TABLE `matches` (
 
 LOCK TABLES `matches` WRITE;
 /*!40000 ALTER TABLE `matches` DISABLE KEYS */;
-INSERT INTO `matches` VALUES (1,9,10,'2026-05-27 18:12:22');
+INSERT INTO `matches` VALUES (1,9,10,'2026-05-27 18:12:22'),(4,11,9,'2026-05-28 11:10:08');
 /*!40000 ALTER TABLE `matches` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -116,7 +116,7 @@ CREATE TABLE `tecnologia` (
   `idTecno` int NOT NULL AUTO_INCREMENT,
   `nomTecno` varchar(120) NOT NULL,
   PRIMARY KEY (`idTecno`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -125,7 +125,7 @@ CREATE TABLE `tecnologia` (
 
 LOCK TABLES `tecnologia` WRITE;
 /*!40000 ALTER TABLE `tecnologia` DISABLE KEYS */;
-INSERT INTO `tecnologia` VALUES (1,'Java'),(2,'Python'),(3,'JavaScript'),(4,'TypeScript'),(5,'SQL'),(6,'Spring Boot'),(7,'XML'),(8,'Docker'),(9,'Git'),(10,'Git');
+INSERT INTO `tecnologia` VALUES (1,'Java'),(2,'Python'),(3,'JavaScript'),(4,'TypeScript'),(5,'SQL'),(6,'Spring Boot'),(7,'XML'),(8,'Docker'),(9,'Git'),(10,'Git'),(11,'Python'),(12,'Docker'),(13,'Git'),(14,'Java'),(15,'Linux'),(16,'Python'),(17,'MySQL'),(18,'PHP'),(19,'Docker'),(20,'Git'),(21,'Java'),(22,'Linux');
 /*!40000 ALTER TABLE `tecnologia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -145,10 +145,10 @@ CREATE TABLE `usuario` (
   `email` varchar(200) NOT NULL,
   `ciudad` varchar(50) NOT NULL,
   `estado` varchar(50) NOT NULL,
-  `contrasenia_has` varchar(50) NOT NULL,
+  `contrasenia_has` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`idUsuario`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -157,7 +157,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,'carlos92','2024-01-15','García','López','carlos.garcia@email.com','Madrid','activo','has_carlos'),(2,'lauradev','2024-02-03','Martínez','Sánchez','laura.martinez@email.com','Barcelona','activo','has_laura'),(3,'miguelcode','2024-02-20','Fernández','Torres','miguel.fernandez@email.com','Valencia','activo','has_miguel'),(4,'anapython','2024-03-08','Ruiz','Gómez','ana.ruiz@email.com','Sevilla','activo','has_ana'),(5,'jorgeswift','2024-03-22','Pérez','Díaz','jorge.perez@email.com','Bilbao','activo','has_jorge'),(6,'sofiajs','2024-04-10','Romero','Vega','sofia.romero@email.com','Málaga','activo','has_sofia'),(7,'davidkotlin','2024-04-28','Jiménez','Morales','david.jimenez@email.com','Zaragoza','activo','has_david'),(8,'luciareact','2024-05-14','Alonso','Navarro','lucia.alonso@email.com','Madrid','activo','has_lucia'),(9,'Manuel','2026-05-27','Rossi','López','renoadictoalwow@gmail.com','Valencia','estudiante','1234'),(10,'Colmillo','2026-05-27','Helado','Jabalí','colmillohelado@gmail.com','Draenor','fullstack','1234');
+INSERT INTO `usuario` VALUES (1,'carlos92','2024-01-15','García','López','carlos.garcia@email.com','Madrid','activo','has_carlos'),(2,'lauradev','2024-02-03','Martínez','Sánchez','laura.martinez@email.com','Barcelona','activo','has_laura'),(3,'miguelcode','2024-02-20','Fernández','Torres','miguel.fernandez@email.com','Valencia','activo','has_miguel'),(4,'anapython','2024-03-08','Ruiz','Gómez','ana.ruiz@email.com','Sevilla','activo','has_ana'),(5,'jorgeswift','2024-03-22','Pérez','Díaz','jorge.perez@email.com','Bilbao','activo','has_jorge'),(6,'sofiajs','2024-04-10','Romero','Vega','sofia.romero@email.com','Málaga','activo','has_sofia'),(7,'davidkotlin','2024-04-28','Jiménez','Morales','david.jimenez@email.com','Zaragoza','activo','has_david'),(8,'luciareact','2024-05-14','Alonso','Navarro','lucia.alonso@email.com','Madrid','activo','has_lucia'),(9,'Manuel','2026-05-27','Rossi','López','renoadictoalwow@gmail.com','Valencia','estudiante','1234'),(10,'Colmillo','2026-05-27','Helado','Jabalí','colmillohelado@gmail.com','Draenor','fullstack','1234'),(11,'Don','2026-05-28','Prueba','primero','donprueba@gmail.com','Pruebalandia','frontend','1234'),(12,'Don','2026-05-29','Prueba','Segundo','donpruebasegundo@gmail.com','Pruebalandia','fullstack','03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -177,7 +177,7 @@ CREATE TABLE `usuario_tecnologia` (
   KEY `fk_tecnologia_usuario` (`idTecno`),
   CONSTRAINT `fk_tecnologia_usuario` FOREIGN KEY (`idTecno`) REFERENCES `tecnologia` (`idTecno`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_usuario_tecnologia` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -186,7 +186,7 @@ CREATE TABLE `usuario_tecnologia` (
 
 LOCK TABLES `usuario_tecnologia` WRITE;
 /*!40000 ALTER TABLE `usuario_tecnologia` DISABLE KEYS */;
-INSERT INTO `usuario_tecnologia` VALUES (1,9,9),(2,10,9);
+INSERT INTO `usuario_tecnologia` VALUES (1,9,9),(2,10,9),(3,11,2),(4,11,8),(5,11,9),(6,11,1),(7,11,15),(8,12,2),(9,12,17),(10,12,18),(11,12,8),(12,12,9),(13,12,1),(14,12,15);
 /*!40000 ALTER TABLE `usuario_tecnologia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -282,4 +282,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-28  9:19:22
+-- Dump completed on 2026-05-29 10:40:22
