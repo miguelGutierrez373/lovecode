@@ -1,0 +1,19 @@
+* text=auto
+*.cnf text eol=lf
+*.index text eol=lf
+Backend/dockerMysql/mysql.sock
+# Maven
+target/
+
+# Docker MySQL data
+dockerMysql/
+
+# VSCode
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

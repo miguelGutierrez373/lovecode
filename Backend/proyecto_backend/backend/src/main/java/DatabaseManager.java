@@ -151,7 +151,7 @@ public class DatabaseManager {
 
         try {
             DatabaseMetaData meta = connection.getMetaData();
-            ResultSet rs = meta.getTables(null, null, "%", new String[]{"TABLE"});
+            ResultSet rs = meta.getTables("lovecode", null, "%", new String[]{"TABLE"});
             while (rs.next()) {
                 tables.add(rs.getString("TABLE_NAME"));
             }
@@ -168,7 +168,7 @@ public class DatabaseManager {
 
         try {
             DatabaseMetaData meta = connection.getMetaData();
-            ResultSet rs = meta.getColumns(null, null, tableName, "%");
+            ResultSet rs = meta.getColumns("lovecode", null, tableName, "%");
             while (rs.next()) {
                 String col = rs.getString("COLUMN_NAME");
                 String type = rs.getString("TYPE_NAME");
